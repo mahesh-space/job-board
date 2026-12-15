@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job board</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { max-width: 48rem; margin: auto; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #162937; background: #fafbf8; }
+      h1, h2 { line-height: 1.2; }
+      label, strong { display: block; }
+      input, button { font: inherit; border-radius: .4rem; padding: .45rem .8rem; }
+      input { width: 100%; border: 1px solid #849088; background: white; }
+      button { border: 1px solid #27664c; color: #20543e; background: white; cursor: pointer; }
+      button:disabled { color: #58635e; border-color: #c4cec7; cursor: default; }
+      ul { list-style: none; padding: 0; }
+      li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid #d5ddd7; }
+      small { display: block; color: #4c5952; }
+      #status { min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <h1>Job board</h1>
+    <section aria-labelledby="saved-title">
+      <h2 id="saved-title">Saved jobs</h2>
+      <p id="saved-empty" hidden>No saved jobs yet. Choose Save on a job below.</p>
+      <ul id="saved"></ul>
+    </section>
+    <section aria-labelledby="jobs-title">
+      <h2 id="jobs-title">All jobs</h2>
+      <label for="search">Search by title, company or place</label>
+      <input id="search" type="search">
+      <p id="status" role="status">Loading jobs…</p>
+      <p id="no-results" hidden>No matching jobs.</p>
+      <ul id="jobs"></ul>
+    </section>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
